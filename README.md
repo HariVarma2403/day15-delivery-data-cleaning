@@ -1,69 +1,54 @@
-📦 Day 15 – Delivery Data Cleaning (Python & Pandas)
-📌 Project Overview
+🚚 Day 15 – Delivery Data Cleaning (Python | Pandas)
 
-This project focuses on cleaning and preparing real-world delivery order data using Python and Pandas.
-The goal is to transform raw, messy CSV data into a clean, analysis-ready dataset that can later be used for EDA, Power BI, or Tableau dashboards.
+This project is part of the 30 Days Data & Analytics Challenge and focuses on cleaning and preparing raw delivery order data using Python and Pandas.
 
-This mirrors real industry scenarios, including encoding issues, delimiter mismatches, and missing values.
+Real-world datasets are often messy. This project simulates industry-level data issues such as incorrect delimiters, encoding errors from Excel, missing values, and inconsistent data types, and demonstrates how to fix them in a robust way.
 
-🗂️ Dataset Description
+📂 Dataset Overview
 
-File: delivery_data_raw.csv
+The raw dataset contains delivery order information including:
 
-Columns:
+Order ID
 
-order_id
+Order Date
 
-order_date
+City
 
-city
+Restaurant
 
-restaurant
+Customer ID
 
-customer_id
+Order Value
 
-order_value
+Delivery Time (minutes)
 
-delivery_time
+Delivery Status
 
-delivery_status
+Payment Method
 
-payment_method
+The file was originally exported from Excel, causing tab separation and encoding issues that required special handling.
 
-Common Data Issues Present:
+🛠️ Key Data Cleaning Steps
 
-Tab-separated values instead of commas
+Safely loaded CSV with correct encoding and delimiter detection
 
-Missing values (NaN)
+Fixed broken column names caused by tab separation
 
-Encoding problems from Excel
+Standardized column names
 
-Mixed data types
+Converted numeric columns (order_value, delivery_time)
 
-Inconsistent delivery times
+Handled missing values using:
 
-🛠️ What This Project Does
-✅ Data Loading (Robust)
+Median imputation for numerical fields
 
-Handles TAB-separated CSV
+Default values for categorical fields
 
-Fixes Excel encoding issues
+Removed duplicate records
 
-Cleans column names
+✨ Feature Engineering
 
-✅ Data Cleaning
-
-Converts numeric columns safely
-
-Handles missing values using:
-
-Median (numeric)
-
-Default labels (categorical)
-
-✅ Feature Engineering
-
-Adds delivery_speed:
+Delivery Speed Classification
 
 Fast (≤ 30 mins)
 
@@ -71,49 +56,44 @@ Normal (31–45 mins)
 
 Late (> 45 mins)
 
-Adds high_value_order flag (₹500+)
+High Value Order Flag
 
-✅ Output
+Orders ≥ ₹500 marked as high value
 
-Saves cleaned dataset as:
+📤 Output
 
+Cleaned dataset saved as:
 delivery_data_cleaned.csv
 
-🧠 Key Learning Outcomes
+This file is ready for:
 
-Handling real-world CSV errors
+Exploratory Data Analysis (EDA)
 
-Fixing delimiter and encoding issues
+Power BI dashboards
 
-Defensive data loading techniques
+Tableau visualizations
+
+Business insights & reporting
+
+🧰 Tech Stack
+
+Python
+
+Pandas
+
+VS Code
+
+🎯 Learning Outcomes
+
+Real-world CSV handling & debugging
+
+Data cleaning best practices
 
 Feature engineering for analytics
 
-Industry-level Pandas workflow
+Preparing datasets for BI tools
 
-▶️ How to Run the Project
-1️⃣ Requirements
-pip install pandas
+📌 Part of
 
-2️⃣ Run the Script
-python data_clean.py
-
-3️⃣ Output
-
-Cleaned CSV file generated
-
-Ready for:
-
-Power BI
-
-Tableau
-
-EDA (Python)
-
-📁 Project Structure
-Day 15 Delivery Data Cleaning/
-│
-├── data_clean.py
-├── delivery_data_raw.csv
-├── delivery_data_cleaned.csv
-└── README.md
+30 Days Data & Analytics Challenge
+Week 3 – Data Cleaning & Preparation
